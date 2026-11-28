@@ -143,7 +143,8 @@ heart-disease-prediction/
 ├── scripts/
 │   └── verify_label_coding.py          # checks target coding against raw UCI data
 ├── requirements.txt
-└── README.md
+├── README.md
+└── LICENSE
 ```
 
 ## Tech stack
@@ -154,5 +155,5 @@ Python · pandas · NumPy · scikit-learn (Pipelines, cross-validation) · XGBoo
 
 - **Author:** Abdullah Waheed. BS Data Science student at FAST NUCES, Islamabad.
 - **Data:** UCI Heart Disease dataset, CC BY 4.0; please cite Janosi et al. (1989), [doi:10.24432/C52P4X](https://doi.org/10.24432/C52P4X).
-- **License for the code:** none chosen yet.
+- **License for the code:** [MIT](LICENSE). The dataset keeps its own CC BY 4.0 licence (see Data).
 - **Contact:** [GitHub](https://github.com/abdullahwaheed0112) · [LinkedIn](https://linkedin.com/in/abdullah-waheed-05a5a1416)
