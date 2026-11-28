@@ -1,13 +1,20 @@
-# Heart Disease Prediction: a comparative ML study on 302 patients
+# Heart Disease Prediction: honest model scores after removing 70% duplicate data
 
 ![Python](https://img.shields.io/badge/Python-3.15-blue?style=flat-square&logo=python)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange?style=flat-square&logo=scikit-learn)
 ![XGBoost](https://img.shields.io/badge/XGBoost-3.4-green?style=flat-square)
 ![Dataset](https://img.shields.io/badge/Dataset-UCI%20Heart%20Disease%20(Cleveland)-teal?style=flat-square)
 
-> **Headline:** 723 of the 1,025 rows in the popular Kaggle copy of this dataset were exact duplicates (70%). Removing them and validating properly, logistic regression reached **0.91 ROC AUC and 83.6% accuracy (51 of 61) on held-out patients**, with a 95% interval of about 74–92% that shows how little 61 patients can prove. I also found that the copy's labels are reversed, and verified that against the raw UCI file.
+**After removing duplicates and fixing reversed labels, logistic regression reaches 0.91 ROC AUC on patients it had never seen.**
 
----
+| | |
+|---|---|
+| **Problem** | A popular Kaggle copy of this dataset repeats 723 of its 1,025 rows, so the same patient lands in both training and test data and scores look near perfect. |
+| **Solution** | Removed the duplicates, checked the labels against the raw UCI file (they are reversed), then compared three models with cross-validation, a baseline and confidence intervals. |
+| **Result** | **83.6% accuracy (51 of 61 held-out patients), 95% CI about 74 to 92%.** The three models cannot be statistically separated on data this small. |
+| **My role** | Solo project. A learning project, not a diagnostic tool. |
+
+![ROC curves for the three models](docs/images/04_roc_curves.png)
 
 ## Problem statement
 
@@ -83,8 +90,6 @@ All numbers are printed by the executed cells of [`notebooks/heart_disease_analy
 ![Correlation of each feature with heart disease](docs/images/03_target_correlations.png)
 
 *`exang`, `oldpeak`, `ca` and `thalach` show the strongest linear association with disease; the bars for the categorical codes (`cp`, `thal`, `slope`, `restecg`, `ca`) are only a rough guide.*
-
-![ROC curves for the three models](docs/images/04_roc_curves.png)
 
 ![Confusion matrices on the 61 test patients](docs/images/05_confusion_matrices.png)
 
